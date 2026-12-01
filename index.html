@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF6">
+<title>港澳五日遊 12/10–12/14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6; --ink:#3E3A39; --ink-soft:#6B6462;
+  --coral:#F2A497; --yellow:#F6D27A; --sky:#A8D3E6; --green:#B9DAA5;
+  --line:3px solid var(--ink);
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Huninn","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+button,input,select{font:inherit;color:inherit}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:var(--line)}
+.topbar nav{max-width:560px;margin:0 auto;display:flex;gap:4px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar a{flex:1 0 auto;text-align:center;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:999px;border:3px solid transparent;font-size:15px;transition:background .2s}
+.topbar a.on{background:var(--yellow);border-color:var(--ink)}
+
+main{max-width:560px;margin:0 auto;padding:18px 16px 56px}
+section{margin-top:44px}
+h2{font-weight:400;font-size:24px;line-height:1.3;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:16px;height:16px;border-radius:50%;border:var(--line);background:var(--c,var(--yellow));flex:none}
+
+/* hero */
+.hero{border:var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
+.hero svg{display:block;width:100%;height:auto;border-bottom:var(--line)}
+.hero-body{padding:18px 20px 20px}
+h1{font-weight:400;font-size:34px;line-height:1.2;margin:0;letter-spacing:.05em}
+.dates{margin:6px 0 18px;color:var(--ink-soft)}
+.count{border:var(--line);border-radius:var(--r-md);background:var(--coral);padding:12px 16px 14px;display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:14px}
+.count .lead{grid-column:1/-1;font-size:15px}
+.count .days{font-size:48px;line-height:1}
+.count .days small{font-size:18px;margin-left:4px}
+.count .clock{font-size:17px;font-variant-numeric:tabular-nums;justify-self:end;padding-bottom:4px}
+
+/* flights */
+.pass{border:var(--line);border-radius:var(--r-md);overflow:hidden;margin-bottom:16px;background:var(--paper)}
+.pass-top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:var(--line);background:var(--c)}
+.pass-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 16px 12px;gap:8px}
+.port{font-size:34px;line-height:1;letter-spacing:.04em}
+.port + .where{font-size:14px;color:var(--ink-soft);margin-top:6px}
+.end{text-align:right}
+.pass-mid{width:72px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:var(--ink-soft)}
+.pass-mid svg{width:56px;height:30px}
+.pass-foot{position:relative;display:flex;justify-content:space-between;padding:10px 16px 12px;border-top:3px dashed var(--ink);font-size:14px}
+.pass-foot::before,.pass-foot::after{content:"";position:absolute;top:-13px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:var(--line)}
+.pass-foot::before{left:-13px}.pass-foot::after{right:-13px}
+.pass-foot b{font-weight:400;font-size:17px;display:block;color:var(--ink)}
+
+/* day tabs */
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tab{border:var(--line);border-radius:var(--r-sm);background:var(--paper);padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;line-height:1.25;cursor:pointer;transition:transform .2s,background .2s}
+.tab small{font-size:12px;color:var(--ink-soft)}
+.tab span{font-size:18px}
+.tab[aria-selected="true"]{background:var(--c);transform:translateY(-4px);box-shadow:0 4px 0 var(--ink)}
+.tab[aria-selected="true"] small{color:var(--ink)}
+
+.day{margin-top:18px;border:var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
+.day.bounce{animation:bounce .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bounce{0%{transform:translateY(18px) scale(.97);opacity:.3}60%{transform:translateY(-6px) scale(1.005);opacity:1}80%{transform:translateY(2px)}100%{transform:none}}
+.day-art{display:block;width:100%;height:auto;border-bottom:var(--line)}
+.day-head{padding:14px 18px 4px}
+.day-head h3{font-weight:400;font-size:22px;margin:0;line-height:1.35}
+.day-head p{margin:2px 0 0;font-size:14px;color:var(--ink-soft)}
+
+.timeline{list-style:none;margin:0;padding:16px 16px 4px}
+.timeline li{position:relative;padding:0 0 14px 70px}
+.timeline li::before{content:"";position:absolute;left:60px;top:0;bottom:0;border-left:3px dashed var(--ink)}
+.timeline li:first-child::before{top:20px}
+.timeline li:last-child::before{bottom:auto;height:20px}
+.timeline li:only-child::before{display:none}
+.t{position:absolute;left:0;top:11px;width:46px;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.dot{position:absolute;left:52px;top:13px;width:19px;height:19px;border-radius:50%;border:var(--line);background:var(--dc,var(--paper))}
+.stop{display:block;text-decoration:none;color:inherit;border:var(--line);border-radius:var(--r-md);padding:10px 14px 11px;background:var(--paper);transition:transform .15s}
+.stop:active{transform:scale(.98)}
+.stop.must{box-shadow:4px 4px 0 var(--coral)}
+.name{font-size:17px;line-height:1.4}
+.note{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.tag{font-size:13px;line-height:1.5;border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--tc,var(--paper))}
+.tag.mustb{background:var(--coral);display:inline-flex;align-items:center;gap:3px}
+.tag.mustb svg{width:12px;height:12px}
+.go{margin-left:auto;font-size:13px;display:inline-flex;align-items:center;gap:3px}
+.go svg{width:14px;height:16px}
+.custom .stop{padding-right:44px}
+.del{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;padding:0}
+.del svg{width:12px;height:12px}
+.timeline li.new .stop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:none;opacity:1}}
+
+.add-wrap{padding:4px 16px 18px}
+.add-btn{width:100%;border:3px dashed var(--ink);border-radius:var(--r-md);background:transparent;padding:10px;cursor:pointer;font-size:16px}
+.add-form{border:var(--line);border-radius:var(--r-md);padding:14px;display:grid;gap:12px;background:var(--paper)}
+.add-form[hidden]{display:none}
+.field{display:grid;gap:4px;font-size:14px}
+.field input,.field select{border:var(--line);border-radius:12px;background:var(--paper);padding:8px 10px;font-size:16px;width:100%;min-width:0}
+.row2{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.check-inline{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.btns{display:flex;gap:10px}
+.btn{flex:1;border:var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;background:var(--paper);font-size:16px}
+.btn.primary{background:var(--green)}
+.form-msg{font-size:14px;color:#9C4A3C;margin:0}
+
+/* checkbox look */
+.box{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:var(--line);border-radius:8px;background:var(--paper);display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.box:checked{background:var(--green)}
+.box:checked::after{content:"";width:6px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+
+/* todo */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:var(--ink-soft)}
+.bar{flex:1;height:14px;border:var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.bar i{display:block;height:100%;background:var(--green);border-right:3px solid var(--ink);transition:width .3s;margin-left:-3px}
+.todo{list-style:none;margin:0;padding:0;border:var(--line);border-radius:var(--r-md);overflow:hidden}
+.todo li + li{border-top:2px dashed var(--ink)}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.5}
+.todo .box{margin-top:0}
+.todo input:checked + span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink-soft)}
+
+/* stays */
+.stay{border:var(--line);border-radius:var(--r-md);overflow:hidden;margin-bottom:16px;display:grid;grid-template-columns:88px 1fr}
+.stay-art{background:var(--c);border-right:var(--line);display:grid;place-items:center}
+.stay-art svg{width:60px;height:60px}
+.stay-body{padding:12px 14px 14px}
+.stay-body h3{font-weight:400;font-size:18px;margin:0 0 4px;line-height:1.35}
+.stay-body p{margin:0;font-size:14px;color:var(--ink-soft)}
+.stay-body .nights{color:var(--ink);font-size:15px;margin-top:6px}
+.stay-go{display:inline-flex;align-items:center;gap:4px;margin-top:10px;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;background:var(--paper)}
+.stay-go svg{width:13px;height:15px}
+
+.sync{margin:28px 0 0;border:2px dashed var(--ink);border-radius:var(--r-sm);padding:10px 14px;font-size:14px;color:var(--ink-soft)}
+footer{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:40px}
+
+/* illustration motion */
+.fly{animation:fly 4.5s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(5px,-5px)}}
+.drift{animation:drift 9s ease-in-out infinite alternate}
+.drift.slow{animation-duration:13s}
+@keyframes drift{to{transform:translateX(14px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite}
+.spin.rev{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.waves{animation:wave 3.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-7px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.bob.d2{animation-delay:.4s}.bob.d3{animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.drive{animation:drive 6s ease-in-out infinite alternate}
+@keyframes drive{to{transform:translateX(70px)}}
+.burst{transform-box:fill-box;transform-origin:center;animation:burst 2.6s ease-in-out infinite}
+.burst.d2{animation-delay:1.1s}
+@keyframes burst{0%,100%{transform:scale(.8)}50%{transform:scale(1.06)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+@media (min-width:600px){main{padding-top:28px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="plane" viewBox="0 0 88 44">
+      <g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke">
+        <path d="M15 14 9 3h9l12 11" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <path d="M8 22c0-5 4-8 10-8h42c10 0 18 4 22 8-4 4-12 8-22 8H18c-6 0-10-3-10-8z" fill="#F2A497" vector-effect="non-scaling-stroke"/>
+        <path d="M36 24 26 41h10l19-17" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <path d="M74 17c3 1 5 3 7 5" fill="none" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g fill="#3E3A39"><circle cx="50" cy="20" r="2.2"/><circle cx="58" cy="20" r="2.2"/><circle cx="66" cy="20" r="2.2"/></g>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 70 36">
+      <path d="M10 32a9 9 0 0 1 2-17 13 13 0 0 1 24-6 11 11 0 0 1 19 6 9 9 0 0 1 4 17z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </symbol>
+    <symbol id="ruins" viewBox="20 34 108 136">
+      <g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M74 54V40M68 46h12" fill="none" vector-effect="non-scaling-stroke"/>
+        <path d="M56 72 74 54 92 72z" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <rect x="52" y="72" width="44" height="24" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <rect x="42" y="96" width="64" height="28" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <rect x="34" y="124" width="80" height="36" fill="#F6D27A" vector-effect="non-scaling-stroke"/>
+        <rect x="26" y="160" width="96" height="8" rx="2" fill="#FFFCF6" vector-effect="non-scaling-stroke"/>
+        <circle cx="74" cy="108" r="5" fill="#FFFCF6" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g fill="#3E3A39">
+        <path d="M70 92v-7a4 4 0 0 1 8 0v7z"/>
+        <path d="M52 118v-6a4 4 0 0 1 8 0v6zM88 118v-6a4 4 0 0 1 8 0v6z"/>
+        <path d="M66 160v-14a8 8 0 0 1 16 0v14zM43 160v-10a5 5 0 0 1 10 0v10zM95 160v-10a5 5 0 0 1 10 0v10z"/>
+      </g>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 14 16">
+      <path d="M7 15s-5.5-5-5.5-8.5a5.5 5.5 0 0 1 11 0C12.5 10 7 15 7 15z" fill="#F2A497" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="7" cy="6.5" r="1.8" fill="#3E3A39"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 12 12">
+      <path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.8 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <nav aria-label="頁面選單">
+    <a href="#home" class="on">首頁</a>
+    <a href="#days">行程</a>
+    <a href="#todo">清單</a>
+    <a href="#stay">住宿</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" style="margin-top:0">
+    <div class="hero">
+      <svg viewBox="0 0 360 230" role="img" aria-label="插圖：澳門大三巴、影滙之星摩天輪、港珠澳大橋與飛機">
+        <rect width="360" height="230" fill="#FFFCF6"/>
+        <g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="308" cy="42" r="19" fill="#F6D27A"/>
+          <g class="drift"><use href="#cloud" x="16" y="24" width="72" height="36"/></g>
+          <g class="drift slow"><use href="#cloud" x="196" y="56" width="54" height="28"/></g>
+          <g class="fly">
+            <path d="M34 78q44-34 98-40" fill="none" stroke-dasharray="1 9"/>
+            <use href="#plane" x="128" y="16" width="84" height="42"/>
+          </g>
+          <path d="M140 180Q220 150 364 158V182H140z" fill="#B9DAA5"/>
+          <rect x="212" y="84" width="24" height="92" rx="4" fill="#F2A497"/>
+          <rect x="278" y="84" width="24" height="92" rx="4" fill="#F2A497"/>
+          <path d="M219 98v66M229 98v66M285 98v66M295 98v66" stroke-width="2"/>
+          <rect x="236" y="88" width="42" height="10" fill="#F6D27A"/>
+          <rect x="236" y="164" width="42" height="10" fill="#F6D27A"/>
+          <g class="spin"><circle cx="257" cy="116" r="16" fill="#FFFCF6"/><path d="M257 100v32M241 116h32M246 105l22 22M268 105l-22 22" stroke-width="2"/></g>
+          <g class="spin rev"><circle cx="257" cy="147" r="16" fill="#FFFCF6"/><path d="M257 131v32M241 147h32M246 136l22 22M268 136l-22 22" stroke-width="2"/></g>
+          <rect x="-4" y="178" width="368" height="56" fill="#A8D3E6"/>
+          <g class="waves" stroke="#FFFCF6" fill="none"><path d="M160 214q6-6 12 0t12 0M236 222q6-6 12 0t12 0M300 208q6-6 12 0t12 0M196 200q6-6 12 0t12 0"/></g>
+          <path d="M186 194v20M236 194v20M286 194v20M336 194v20"/>
+          <path d="M306 146 254 188M306 146 276 188M306 146 336 188M306 146 362 188" stroke-width="2" fill="none"/>
+          <path d="M301 188v-46h10v46" fill="#F6D27A"/>
+          <rect x="152" y="186" width="216" height="8" fill="#FFFCF6"/>
+          <path d="M-4 234V178Q60 150 172 170Q184 196 188 234z" fill="#B9DAA5"/>
+        </g>
+        <use href="#ruins" x="18" y="32" width="108" height="136"/>
+      </svg>
+      <div class="hero-body">
+        <h1>港澳五日遊</h1>
+        <p class="dates">2026/12/10（四）– 12/14（一）澳門 2 晚、香港迪士尼 2 晚</p>
+        <div class="count" id="count" aria-live="polite">
+          <span class="lead" id="countLead">距離出發還有</span>
+          <span class="days" id="countDays">—<small>天</small></span>
+          <span class="clock" id="countClock"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="days" style="--c:var(--green)">
+    <h2>每日行程</h2>
+    <div class="tabs" role="tablist" aria-label="選擇日期" id="tabs"></div>
+    <div class="day" id="day" role="tabpanel"></div>
+  </section>
+
+  <section id="todo" style="--c:var(--coral)">
+    <h2>出發前清單</h2>
+    <div class="progress"><div class="bar"><i id="bar" style="width:0"></i></div><span id="progText"></span></div>
+    <ul class="todo" id="todoList"></ul>
+  </section>
+
+  <section id="stay" style="--c:var(--yellow)">
+    <h2>住宿</h2>
+    <article class="stay" style="--c:var(--coral)">
+      <div class="stay-art" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+          <rect x="8" y="10" width="13" height="44" rx="2" fill="#FFFCF6"/><rect x="39" y="10" width="13" height="44" rx="2" fill="#FFFCF6"/>
+          <circle cx="30" cy="22" r="8" fill="#F6D27A"/><circle cx="30" cy="38" r="8" fill="#F6D27A"/><path d="M4 54h52"/></g></svg>
+      </div>
+      <div class="stay-body">
+        <h3>澳門新濠影滙</h3>
+        <p>明星滙豪華套房</p>
+        <p class="nights">12/10（四）入住 → 12/12（六）退房，2 晚</p>
+        <a class="stay-go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Studio%20City%20Macau"><svg aria-hidden="true"><use href="#pin"/></svg>導航</a>
+      </div>
+    </article>
+    <article class="stay" style="--c:var(--green)">
+      <div class="stay-art" aria-hidden="true">
+        <svg viewBox="0 0 60 60"><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+          <path d="M6 30 30 10l24 20" fill="#F2A497"/><rect x="12" y="28" width="36" height="26" fill="#FFFCF6"/>
+          <path d="M25 54V42h10v12" fill="#F6D27A"/><path d="M4 54h52"/></g></svg>
+      </div>
+      <div class="stay-body">
+        <h3>香港迪士尼探索家度假酒店</h3>
+        <p>TWD 18,210，已確認</p>
+        <p class="nights">12/12（六）入住 → 12/14（一）退房，2 晚</p>
+        <a class="stay-go" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Disney%20Explorers%20Lodge%20Hong%20Kong"><svg aria-hidden="true"><use href="#pin"/></svg>導航</a>
+      </div>
+    </article>
+  </section>
+
+  <p class="sync" id="syncNote" hidden>目前沒有連上共用資料，新增和打勾只會存在這台裝置。</p>
+  <footer>點行程卡片會開 Google Maps，從你目前位置導航過去。</footer>
+</main>
+
+<script>
+(function(){
+  var TAGS = {"飛機":"var(--sky)","港澳快線":"var(--green)","計程車":"var(--yellow)","接駁車":"var(--coral)","步行":"var(--paper)"};
+  var TAG_LIST = ["步行","計程車","接駁車","港澳快線","飛機"];
+
+  var DAYS = [
+    {date:"2026-12-10",md:"12/10",wd:"四",c:"var(--coral)",title:"抵達澳門",sub:"路氹商場、官也街小吃",stay:"住新濠影滙",stops:[
+      {t:"10:00",name:"BR801 桃園 T2 → 澳門",note:"11:55 抵達澳門機場",go:"Taoyuan International Airport Terminal 2",tag:"飛機"},
+      {t:"12:00",name:"新濠影滙放行李、午餐",note:"入境後先到飯店寄放行李",go:"Studio City Macau",tag:"計程車"},
+      {t:"14:00",name:"巴黎人、威尼斯人商場",note:"兩館室內連通，逛到 17:30",go:"The Parisian Macao",tag:"接駁車"},
+      {t:"17:30",name:"回飯店休息",note:"19:00 再出門",go:"Studio City Macau",tag:"接駁車"},
+      {t:"19:00",name:"官也街小吃、龍環葡韻夜景",note:"邊走邊吃，約 21:30 回飯店",go:"Rua do Cunha Taipa Macau",tag:"計程車",must:true}
+    ]},
+    {date:"2026-12-11",md:"12/11",wd:"五",c:"var(--yellow)",title:"澳門半島與水舞間",sub:"歷史城區、16:30 水舞間",stay:"住新濠影滙",stops:[
+      {t:"09:00",name:"大三巴、大炮台、議事亭前地",note:"順路逛福隆新街，約 12:00 結束",go:"Ruins of St. Paul's Macau",tag:"計程車",must:true},
+      {t:"12:00",name:"回飯店午餐、休息",note:"15:00 出發去新濠天地",go:"Studio City Macau",tag:"計程車"},
+      {t:"16:30",name:"水舞間",note:"區段300 O排 329號，15:30 前到",go:"The House of Dancing Water City of Dreams Macau",tag:"計程車",must:true},
+      {t:"18:00",name:"氹仔舊城區晚餐散步",note:"告利雅施利華街、地堡街",go:"Rua Correia da Silva Taipa Macau",tag:"步行"}
+    ]},
+    {date:"2026-12-12",md:"12/12",wd:"六",c:"var(--green)",title:"澳門 → 香港迪士尼",sub:"港澳快線過港珠澳大橋",stay:"住迪士尼探索家",stops:[
+      {t:"08:30",name:"金光大道、影滙之星散步",note:"10:30 回房整理行李",go:"Studio City Macau",tag:"步行"},
+      {t:"11:00",name:"新濠影滙退房",note:"帶全部行李出發",go:"Studio City Macau",tag:"步行"},
+      {t:"12:00",name:"港澳快線經港珠澳大橋",note:"威尼斯人大堂東門上車；兩邊口岸都要帶行李下車",go:"The Venetian Macao Hotel Lobby",tag:"港澳快線",must:true},
+      {t:"14:30",name:"入住迪士尼探索家",note:"先休息一下",go:"Disney Explorers Lodge Hong Kong",tag:"步行"},
+      {t:"15:30",name:"東薈城、東涌海濱長廊",note:"看大橋和飛機起降",go:"Citygate Outlets Tung Chung",tag:"計程車"},
+      {t:"18:30",name:"富東廣場晚餐",note:"約 21:00 回酒店",go:"Fu Tung Plaza Tung Chung",tag:"步行"}
+    ]},
+    {date:"2026-12-13",md:"12/13",wd:"日",c:"var(--sky)",title:"香港迪士尼全日",sub:"動線以迪士尼 App 等候時間為準",stay:"住迪士尼探索家",stops:[
+      {t:"08:30",name:"早餐，搭接駁車到樂園",note:"",go:"Hong Kong Disneyland",tag:"接駁車"},
+      {t:"09:00",name:"城堡、幻想世界、迷離莊園、灰熊山谷",note:"早上先衝熱門設施",go:"Hong Kong Disneyland",tag:"步行",must:true},
+      {t:"12:00",name:"午餐、休息",note:"休息到 13:30",go:"Hong Kong Disneyland",tag:"步行"},
+      {t:"13:30",name:"反斗奇兵、鐵甲奇俠、魔雪奇緣世界",note:"玩到 17:30",go:"Hong Kong Disneyland",tag:"步行",must:true},
+      {t:"17:30",name:"晚餐、補玩、買紀念品",note:"留好位置等煙火",go:"Hong Kong Disneyland",tag:"步行"},
+      {t:"21:00",name:"城堡煙火，回酒店",note:"",go:"Disney Explorers Lodge Hong Kong",tag:"接駁車",must:true}
+    ]},
+    {date:"2026-12-14",md:"12/14",wd:"一",c:"var(--coral)",title:"回台灣",sub:"東薈城補貨、13:30 起飛",stay:"",stops:[
+      {t:"08:00",name:"早餐、退房",note:"時間夠可以 08:30 先逛東薈城",go:"Citygate Outlets Tung Chung",tag:"步行"},
+      {t:"09:30",name:"搭的士到香港機場 T1",note:"車程約 15–20 分",go:"Hong Kong International Airport Terminal 1",tag:"計程車"},
+      {t:"10:30",name:"報到託運、出關、午餐",note:"",go:"Hong Kong International Airport Terminal 1",tag:"步行"},
+      {t:"13:30",name:"BR868 香港 T1 → 桃園 T2",note:"15:20 抵達",go:"Hong Kong International Airport Terminal 1",tag:"飛機"}
+    ]}
+  ];
+
+  var ART = [
+    '<rect width="320" height="96" fill="#FFFCF6"/><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="drift"><use href="#cloud" x="24" y="10" width="54" height="27"/></g><circle cx="286" cy="22" r="11" fill="#F6D27A"/><path d="M194 84Q212 60 214 16h5Q221 60 240 84z" fill="#F6D27A"/><path d="M205 84q12-16 24 0" fill="#FFFCF6"/><path d="M203 64h28M209 42h16M216 16V8"/><rect x="256" y="56" width="34" height="28" rx="6" fill="#A8D3E6"/><path d="M266 56v-6h14v6" fill="none"/><rect x="-4" y="84" width="328" height="16" fill="#F2A497"/></g><circle cx="266" cy="70" r="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/><g class="fly"><use href="#plane" x="64" y="30" width="76" height="38" transform="rotate(10 102 49)"/></g>',
+    '<rect width="320" height="96" fill="#FFFCF6"/><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="drift slow"><use href="#cloud" x="226" y="8" width="50" height="25"/></g><path d="M170 84q36-78 72 0" fill="none" stroke="#A8D3E6" stroke-width="8"/><rect x="-4" y="84" width="328" height="16" fill="#F6D27A"/></g><use href="#ruins" x="54" y="10" width="60" height="76"/><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" fill="#A8D3E6"><path class="bob" d="M200 30c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z"/><path class="bob d2" d="M226 46c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path class="bob d3" d="M258 34c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/></g>',
+    '<rect width="320" height="96" fill="#FFFCF6"/><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g class="drift"><use href="#cloud" x="246" y="6" width="50" height="25"/></g><rect x="-4" y="66" width="328" height="34" fill="#A8D3E6"/><g class="waves" stroke="#FFFCF6" fill="none"><path d="M30 84q6-6 12 0t12 0M150 90q6-6 12 0t12 0M250 82q6-6 12 0t12 0"/></g><path d="M60 64v18M150 64v18M240 64v18"/><path d="M95 22 40 58M95 22 70 58M95 22 120 58M95 22 150 58M235 22 180 58M235 22 210 58M235 22 260 58M235 22 290 58" stroke-width="2" fill="none"/><path d="M90 58V18h10v40" fill="#F6D27A"/><path d="M230 58V18h10v40" fill="#F6D27A"/><rect x="-4" y="56" width="328" height="9" fill="#FFFCF6"/><g class="drive"><rect x="44" y="30" width="64" height="26" rx="8" fill="#B9DAA5"/><path d="M52 38h12v8H52zM70 38h12v8H70zM88 38h12v8H88z" fill="#FFFCF6"/><circle cx="58" cy="57" r="5" fill="#3E3A39"/><circle cx="94" cy="57" r="5" fill="#3E3A39"/></g></g>',
+    '<rect width="320" height="96" fill="#FFFCF6"/><g stroke-linecap="round" stroke-width="4" fill="none"><g class="burst" stroke="#F2A497"><path d="M62 12v8M62 48v8M40 34h8M76 34h8M47 19l6 6M71 43l6 6M47 49l6-6M71 25l6-6"/></g><g class="burst d2" stroke="#F6D27A"><path d="M262 10v8M262 44v8M242 31h8M274 31h8M248 17l5 5M271 40l5 5M248 45l5-5M271 22l5-5"/></g></g><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="-4" y="84" width="328" height="16" fill="#B9DAA5"/><rect x="122" y="44" width="16" height="40" fill="#FFFCF6"/><rect x="182" y="44" width="16" height="40" fill="#FFFCF6"/><rect x="136" y="54" width="48" height="30" fill="#FFFCF6"/><rect x="150" y="30" width="20" height="24" fill="#FFFCF6"/><path d="M119 44l11-18 11 18zM179 44l11-18 11 18zM146 30l14-22 14 22z" fill="#F2A497"/><path d="M160 8V2" /><path d="M153 84v-10a7 7 0 0 1 14 0v10z" fill="#A8D3E6"/></g><circle cx="62" cy="34" r="4" fill="#3E3A39"/><circle cx="262" cy="31" r="4" fill="#3E3A39"/>',
+    '<rect width="320" height="96" fill="#FFFCF6"/><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="40" cy="26" r="12" fill="#F6D27A"/><g class="drift"><use href="#cloud" x="226" y="10" width="54" height="27"/></g><rect x="-4" y="80" width="328" height="20" fill="#F2A497"/><path d="M20 90h280" stroke="#FFFCF6" stroke-dasharray="12 12"/><rect x="40" y="52" width="30" height="28" rx="6" fill="#B9DAA5"/><path d="M48 52v-6h14v6" fill="none"/></g><circle cx="55" cy="66" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2"/><g class="fly"><use href="#plane" x="130" y="24" width="80" height="40" transform="rotate(-14 170 44)"/></g>'
+  ];
+
+  function load(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function maps(q){ return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q); }
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var added = load("hkmo-added", {});
+  var current = 0;
+
+  /* pick today's day if the trip is on */
+  try{
+    var today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(new Date());
+    DAYS.forEach(function(d,i){ if(d.date === today) current = i; });
+  }catch(e){}
+
+  var tabsEl = document.getElementById("tabs");
+  var dayEl = document.getElementById("day");
+
+  function renderTabs(){
+    tabsEl.innerHTML = DAYS.map(function(d,i){
+      return '<button class="tab" role="tab" id="tab'+i+'" aria-controls="day" aria-selected="'+(i===current)+'" tabindex="'+(i===current?0:-1)+'" style="--c:'+d.c+'"><small>Day '+(i+1)+'</small><span>'+d.md+'</span><small>週'+d.wd+'</small></button>';
+    }).join("");
+  }
+
+  function stopsFor(i){
+    var base = DAYS[i].stops.map(function(s){ return Object.assign({}, s); });
+    var mine = (added[DAYS[i].date] || []).map(function(s){ return Object.assign({custom:true}, s); });
+    return base.concat(mine).sort(function(a,b){ return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
+  }
+
+  function renderDay(newId){
+    var d = DAYS[current];
+    var items = stopsFor(current).map(function(s){
+      var tc = TAGS[s.tag] || "var(--paper)";
+      return '<li class="'+(s.custom?'custom ':'')+(s.id && s.id===newId?'new':'')+'" style="--dc:'+tc+'">'+
+        '<span class="t">'+esc(s.t)+'</span><span class="dot" aria-hidden="true"></span>'+
+        '<a class="stop'+(s.must?' must':'')+'" href="'+maps(s.go || s.name)+'" target="_blank" rel="noopener" aria-label="'+esc(s.t+' '+s.name+'，開啟導航')+'">'+
+          '<div class="name">'+esc(s.name)+'</div>'+
+          (s.note ? '<div class="note">'+esc(s.note)+'</div>' : '')+
+          '<div class="meta"><span class="tag" style="--tc:'+tc+'">'+esc(s.tag)+'</span>'+
+          (s.must ? '<span class="tag mustb"><svg aria-hidden="true"><use href="#star"/></svg>必去</span>' : '')+
+          '<span class="go"><svg aria-hidden="true"><use href="#pin"/></svg>導航</span></div>'+
+        '</a>'+
+        (s.custom ? '<button class="del" data-id="'+esc(s.id)+'" aria-label="刪除「'+esc(s.name)+'」"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/></svg></button>' : '')+
+      '</li>';
+    }).join("");
+
+    dayEl.setAttribute("aria-labelledby","tab"+current);
+    dayEl.innerHTML =
+      '<svg class="day-art" viewBox="0 0 320 96" aria-hidden="true">'+ART[current]+'</svg>'+
+      '<div class="day-head"><h3>'+d.title+'</h3><p>'+d.sub+(d.stay?'　'+d.stay:'')+'</p></div>'+
+      '<ol class="timeline">'+items+'</ol>'+
+      '<div class="add-wrap">'+
+        '<button class="add-btn" id="addBtn" aria-expanded="false" aria-controls="addForm">＋ 新增行程</button>'+
+        '<form class="add-form" id="addForm" hidden>'+
+          '<div class="row2"><label class="field">時間<input type="time" name="t" required></label>'+
+          '<label class="field">交通方式<select name="tag">'+TAG_LIST.map(function(t){return '<option>'+t+'</option>';}).join("")+'</select></label></div>'+
+          '<label class="field">行程名稱<input name="name" required maxlength="40" placeholder="例如：葡式蛋撻"></label>'+
+          '<label class="field">導航地點（選填，沒填就用行程名稱搜尋）<input name="go" maxlength="80" placeholder="例如：Lord Stow\'s Bakery Macau"></label>'+
+          '<label class="field">備註（選填）<input name="note" maxlength="60"></label>'+
+          '<label class="check-inline"><input class="box" type="checkbox" name="must">標為必去</label>'+
+          '<p class="form-msg" id="formMsg" hidden></p>'+
+          '<div class="btns"><button type="button" class="btn" id="cancelAdd">取消</button><button type="submit" class="btn primary">加入行程</button></div>'+
+        '</form>'+
+      '</div>';
+  }
+
+  function bounce(){
+    if(reduce) return;
+    dayEl.classList.remove("bounce"); void dayEl.offsetWidth; dayEl.classList.add("bounce");
+  }
+
+  function select(i, focus){
+    if(i === current) return;
+    current = i; renderTabs(); renderDay(); bounce();
+    if(focus) document.getElementById("tab"+i).focus();
+  }
+
+  tabsEl.addEventListener("click", function(e){
+    var b = e.target.closest(".tab"); if(!b) return;
+    select(Number(b.id.slice(3)));
+  });
+  tabsEl.addEventListener("keydown", function(e){
+    var k = e.key, n = DAYS.length;
+    if(k==="ArrowRight") select((current+1)%n, true);
+    else if(k==="ArrowLeft") select((current-1+n)%n, true);
+    else if(k==="Home") select(0, true);
+    else if(k==="End") select(n-1, true);
+    else return;
+    e.preventDefault();
+  });
+
+  function formOpen(){ var f = document.getElementById("addForm"); return f && !f.hidden; }
+  var dirty = false, justAdded = null;
+  function refreshDay(){ if(formOpen()){ dirty = true; return; } dirty = false; renderDay(justAdded); justAdded = null; }
+
+  dayEl.addEventListener("click", function(e){
+    var form = document.getElementById("addForm"), btn = document.getElementById("addBtn");
+    if(e.target.closest("#addBtn")){
+      form.hidden = false; btn.hidden = true; btn.setAttribute("aria-expanded","true");
+      form.querySelector("input[name=t]").focus();
+    } else if(e.target.closest("#cancelAdd")){
+      form.reset(); form.hidden = true; btn.hidden = false; btn.setAttribute("aria-expanded","false");
+      if(dirty) refreshDay(); else btn.focus();
+    } else {
+      var del = e.target.closest(".del");
+      if(del){
+        var id = del.dataset.id, key = DAYS[current].date;
+        if(db){
+          del.disabled = true;
+          db.collection("stops").doc(id).delete().catch(function(){ del.disabled = false; });
+        } else {
+          added[key] = (added[key]||[]).filter(function(s){ return s.id !== id; });
+          save("hkmo-added", added); renderDay();
+        }
+      }
+    }
+  });
+
+  dayEl.addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById("formMsg");
+    var t = f.t.value, name = f.name.value.trim();
+    if(!t || !name){ msg.textContent = "請填時間和行程名稱。"; msg.hidden = false; return; }
+    var key = DAYS[current].date;
+    var item = {id:"c"+Date.now()+Math.floor(Math.random()*1000), t:t, name:name, go:f.go.value.trim(), note:f.note.value.trim(), tag:f.tag.value, must:f.must.checked};
+    if(db){
+      var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+      var body = Object.assign({day:key}, item); delete body.id;
+      db.collection("stops").doc(item.id).set(body).then(function(){
+        (added[key] = added[key] || []).push(item);
+        f.hidden = true; justAdded = item.id; refreshDay();
+      }).catch(function(err){
+        btn.disabled = false;
+        msg.textContent = err && err.code === "quota_exceeded" ? "共用資料已滿，請先刪掉幾筆再新增。" : "沒有存成功，你可能沒有編輯權限，請請行程擁有者把你設為可編輯。";
+        msg.hidden = false;
+      });
+    } else {
+      (added[key] = added[key] || []).push(item);
+      save("hkmo-added", added);
+      renderDay(item.id);
+    }
+  });
+
+  /* checklist */
+  var TODO = ["護照（效期 6 個月以上）、電子機票、訂房確認函","水舞間電子門票截圖存手機","香港迪士尼樂園門票","預約 12/12 港澳快線車票","港幣、澳門幣現金，行動支付或信用卡","港澳上網 SIM／eSIM 或 WiFi 分享器","下載香港迪士尼 App、地圖 App","萬用轉接頭（英規三孔）","行動電源、充電線","薄外套（12 月約 16–22°C）、好走的鞋"];
+  var done = load("hkmo-todo", []);
+  var listEl = document.getElementById("todoList");
+  function renderTodo(){
+    listEl.innerHTML = TODO.map(function(t,i){
+      return '<li><label><input class="box" type="checkbox" data-i="'+i+'"'+(done.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label></li>';
+    }).join("");
+    updateProg();
+  }
+  function updateProg(){
+    var n = done.length;
+    document.getElementById("bar").style.width = "calc(" + (n/TODO.length*100) + "% + 3px)";
+    document.getElementById("progText").textContent = "完成 " + n + " / " + TODO.length;
+  }
+  listEl.addEventListener("change", function(e){
+    var i = Number(e.target.dataset.i);
+    done = done.filter(function(x){ return x !== i; });
+    if(e.target.checked) done.push(i);
+    updateProg();
+    if(db){ db.collection("todo").doc("t"+i).set({done:e.target.checked}).catch(function(){}); }
+    else save("hkmo-todo", done);
+  });
+
+  /* countdown */
+  var START = new Date("2026-12-10T10:00:00+08:00").getTime();
+  var END = new Date("2026-12-14T15:20:00+08:00").getTime();
+  var cLead = document.getElementById("countLead"), cDays = document.getElementById("countDays"), cClock = document.getElementById("countClock");
+  function pad(n){ return (n<10?"0":"") + n; }
+  function tick(){
+    var now = Date.now();
+    if(now >= END){ cLead.textContent = "旅程結束了"; cDays.innerHTML = "歡迎回家"; cClock.textContent = ""; return; }
+    if(now >= START){ cLead.textContent = "旅途進行中"; var d = Math.floor((now-START)/864e5)+1; cDays.innerHTML = "第 "+d+"<small>天</small>"; cClock.textContent = ""; return; }
+    var s = Math.floor((START-now)/1000);
+    var days = Math.floor(s/86400); s -= days*86400;
+    var h = Math.floor(s/3600); s -= h*3600; var m = Math.floor(s/60); s -= m*60;
+    cDays.innerHTML = days + "<small>天</small>";
+    cClock.textContent = pad(h)+":"+pad(m)+":"+pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* nav highlight */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".topbar a"));
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+en.target.id); });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px"});
+    document.querySelectorAll("main section").forEach(function(s){ io.observe(s); });
+  }
+
+  renderTabs(); renderDay(); renderTodo();
+
+  /* shared sync */
+  var db = null;
+  function offline(){ document.getElementById("syncNote").hidden = false; }
+  if(window.claude && typeof window.claude.use === "function"){
+    window.claude.use("db").then(function(d){
+      if(!d){ offline(); return; }
+      db = d;
+      db.collection("stops").onSnapshot(function(snap){
+        var next = {};
+        snap.docs.forEach(function(doc){
+          var v = doc.data(); if(!v || !v.day || !v.t || !v.name) return;
+          (next[v.day] = next[v.day] || []).push({id:doc.id, t:String(v.t), name:String(v.name), go:String(v.go||""), note:String(v.note||""), tag:TAGS[v.tag] ? v.tag : "步行", must:!!v.must});
+        });
+        added = next; refreshDay();
+      }, function(){ db = null; offline(); });
+      db.collection("todo").onSnapshot(function(snap){
+        var next = [];
+        snap.docs.forEach(function(doc){ var v = doc.data(); var i = Number(doc.id.slice(1)); if(v && v.done && i >= 0 && i < TODO.length) next.push(i); });
+        done = next; renderTodo();
+      }, function(){});
+    }).catch(offline);
+  } else { offline(); }
+})();
+</script>
+</body>
+</html>
